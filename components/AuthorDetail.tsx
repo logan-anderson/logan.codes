@@ -1,6 +1,6 @@
 import Link from "next/link";
 import React from "react";
-import { Author as AuthorType, Post } from "~/tina/__generated__/types";
+import type { Author as AuthorType, BlogPost } from "~/utils/posts";
 
 const social: { name: string; href: string; icon: React.FC<any> }[] = [
   //   {
@@ -53,8 +53,8 @@ const social: { name: string; href: string; icon: React.FC<any> }[] = [
   },
 ];
 export const Author: React.FC<{
-  author: AuthorType;
-  post: Post;
+  author: AuthorType | null;
+  post: BlogPost;
 }> = ({ author, post }) => {
   return (
     <div className="flex justify-center">

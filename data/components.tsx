@@ -51,7 +51,7 @@ export const SkillList = ({
 };
 export const ExternalLink: React.FC<{
   href: string;
-  children: string | JSX.Element | JSX.Element[] | string[];
+  children: string | React.JSX.Element | React.JSX.Element[] | string[];
 }> = ({ href, children }) => {
   return (
     <a href={href} target="_blank" className="text-blue-600 hover:underline">
@@ -79,7 +79,7 @@ export const Heading: React.FC<PropsWithChildren> = ({ children }) => {
 };
 
 export const Bold: React.FC<{
-  children: string | JSX.Element | JSX.Element[] | string[];
+  children: string | React.JSX.Element | React.JSX.Element[] | string[];
 }> = ({ children }) => {
   return (
     <strong className="font-semibold text-blue-950 dark:text-blue-500">

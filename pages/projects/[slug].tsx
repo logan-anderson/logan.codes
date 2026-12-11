@@ -21,8 +21,6 @@ const ProjectPage: React.FC<{ markdown: string; project: Projects }> = ({
       <div className={`relative py-16 ${STYLES}`}>
         <MarkdownBody
           source={markdown}
-          escapeHtml={false}
-          skipHtml={false}
           transformImageUri={(src) => {
             const url =
               project?.url?.replace("README.md", "").replace("readme.md", "") ||

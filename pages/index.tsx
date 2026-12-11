@@ -1,10 +1,8 @@
-import React from "react";
 import Layout from "~/components/layout/Layout";
 import BlogCard from "~/components/BlogCard";
 import { FeaturedPost } from "~/components/FeaturedPost";
 import { Hero } from "~/components/Hero";
 import { ProjectCard } from "~/components/ProjectCard";
-import { client } from "~/tina/__generated__/client";
 import Link from "next/link";
 import { NextPage } from "next";
 import { ExperienceCards } from "~/components/ui/experience-cards";
@@ -13,6 +11,8 @@ import {
   resolveHomepagePosts,
   toCardPost,
 } from "~/utils/homepage";
+import { getAllPosts, isPublished, sortByDateDesc } from "~/utils/posts";
+import { toHomepageEdge } from "~/utils/cardPost";
 import { Projects } from "~/pages/projects";
 import projectsJson from "../content/projects.json";
 
@@ -162,22 +162,19 @@ const IndexPage: NextPage<Props> = ({
 };
 
 export const getStaticProps = async function () {
-  const postsRes = await client.queries.homepagePosts({
-    filter: {
-      draft: { eq: false },
-    },
-    last: 10,
-    sort: "date",
-  });
+  // the 10 most recent live posts (no drafts or scheduled posts)
+  const recent = sortByDateDesc(getAllPosts().filter((post) => isPublished(post)))
+    .slice(0, 10)
+    .map(toHomepageEdge);
 
-  const { featured, secondary } = resolveHomepagePosts(
-    postsRes.data.postConnection.edges
-  );
+  const { featured, secondary } = resolveHomepagePosts(recent);
   const homeProject = getHomepageProject(
     projectsJson.projects as Projects[]
   );
 
   return {
+    // picks up scheduled posts once their date has passed
+    revalidate: 3600,
     props: {
       featuredPost: featured?.node ? toCardPost(featured.node) : null,
       recentPosts: secondary

@@ -11,12 +11,12 @@ import { Bold, ExternalLink } from "./components";
 interface Contact {
   label: string;
   url: string;
-  icon?: JSX.Element;
+  icon?: React.JSX.Element;
   isExternal?: boolean;
 }
 interface Bullet {
   label?: string;
-  content: string | JSX.Element;
+  content: string | React.JSX.Element;
 }
 
 interface Profile {

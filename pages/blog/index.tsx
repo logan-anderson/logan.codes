@@ -1,5 +1,4 @@
 import { Slide } from "react-awesome-reveal";
-import type { GetStaticPropsResult } from "next";
 
 import Layout from "~/components/layout/Layout";
 import BlogCard from "~/components/BlogCard";
@@ -7,8 +6,9 @@ import { Tag } from "../../interfaces";
 import Button from "~/components/Buttons/ToggleButton";
 import { useEffect, useState } from "react";
 import { BreadCrumb } from "~/components/BreadCrumb";
-import type { PostConnectionQuery } from "~/tina/__generated__/types";
-import { getPosts } from "~/utils/getPosts";
+import { getVisiblePosts, sortByDateDesc } from "~/utils/posts";
+import type { BlogPost } from "~/utils/posts";
+import { toCardPost } from "~/utils/cardPost";
 import { useRouter } from "next/router";
 
 const Tags = ({
@@ -60,18 +60,11 @@ const Tags = ({
   );
 };
 
-const BlogList = ({ data }: { data: PostConnectionQuery }) => {
-  // sort based on date added
-  data.postConnection.edges?.sort(
-    (x, y) =>
-      new Date(y?.node?.date || "").getTime() -
-      new Date(x?.node?.date || "").getTime()
-  );
-  // useCreateBlogPage(posts);
+const BlogList = ({ posts }: { posts: BlogPost[] }) => {
   let alltags: Tag[] = [];
   let tagMap = new Map();
-  data?.postConnection?.edges?.forEach((doc) => {
-    doc?.node?.tags?.forEach((tag) => {
+  posts.forEach((post) => {
+    post.tags.forEach((tag) => {
       if (tag && !tagMap.has(tag)) {
         alltags.push({
           name: tag,
@@ -115,8 +108,8 @@ const BlogList = ({ data }: { data: PostConnectionQuery }) => {
         <Tags tags={stateTags} setTags={setStateTags} />
         {/* @ts-ignore */}
         <Slide direction="up" cascade duration={700} damping={0.1} triggerOnce>
-          {data.postConnection?.edges
-            ?.filter((post) => {
+          {posts
+            .filter((post) => {
               const selectedTags: string[] = stateTags
                 .filter((t) => t.selected)
                 .map((el) => el.name);
@@ -125,33 +118,12 @@ const BlogList = ({ data }: { data: PostConnectionQuery }) => {
                 return true;
               }
               return selectedTags.every((currentTag: string) => {
-                return post?.node?.tags?.includes(currentTag);
+                return post.tags.includes(currentTag);
               });
             })
-            .map((postData) => {
-              const post = postData?.node;
-              return (
-                <BlogCard
-                  key={post?.id}
-                  post={{
-                    fileName: post?._sys?.filename || "",
-                    fileRelativePath: post?._sys?.filename || "",
-                    data: {
-                      markdownBody: "",
-                      frontmatter: {
-                        minRead: post?.minRead || 3,
-                        avatar: post?.author?.avatar || "",
-                        author: post?.author?.name || "",
-                        date: post?.date || "",
-                        description: post?.description || "",
-                        tags: post?.tags as string[],
-                        title: post?.title || "",
-                      },
-                    },
-                  }}
-                />
-              );
-            })}
+            .map((post) => (
+              <BlogCard key={post.slug} post={toCardPost(post, 3)} />
+            ))}
         </Slide>
       </div>
     </Layout>
@@ -159,14 +131,13 @@ const BlogList = ({ data }: { data: PostConnectionQuery }) => {
 };
 
 export const getStaticProps = async () => {
-  const res = await getPosts();
-
   return {
+    // picks up scheduled posts once their date has passed
     revalidate: 3600,
     props: {
-      data: res.data,
-      query: res.query,
+      // newest first
+      posts: sortByDateDesc(getVisiblePosts()),
     },
-  } as GetStaticPropsResult<{ data: PostConnectionQuery; query: string }>;
+  };
 };
 export default BlogList;

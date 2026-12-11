@@ -167,5 +167,5 @@ Overall, AI as many amazing uses but we shouldn’t not brush over the ethical i
 * Thompson, Kirsten. “Use of AI Algorithm Triggers Lawsuit and Countersuit.” Dentons Data, 9 June 2020, www.dentonsdata.com/use-of-ai-algorithm-triggers-lawsuit-and-countersuit/.
 * Beardsworth, Thomas. “Who to Sue When a Robot Loses Your Fortune.” BloombergQuint, 7 May 2019, www.bloombergquint.com/technology/who-to-sue-when-a-robot-loses-your-fortune.
 * Derek B. Johnson. Mar 30, 2020. “Court: Algorithmic Bias Research Doesn't Count as Hacking.” FCW, fcw.com/articles/2020/03/30/algo-research-cfaa-ruling.aspx.
-* Amy Matychuk, “Eighteen Years of Inmate Litigation Culminates with Some Success in the SCC’s Ewert v Canada” (26 June, 2018), online: ABlawg, http://ablawg.ca/wp-content/uploads/2018/06/Blog\_AM\_EwertSCC.pdf.
+* Amy Matychuk, “Eighteen Years of Inmate Litigation Culminates with Some Success in the SCC’s Ewert v Canada” (26 June, 2018), online: ABlawg, http://ablawg.ca/wp-content/uploads/2018/06/Blog_AM_EwertSCC.pdf.
 * Beatson, Jesse. “Ewert v Canada: Improving Prison Processes for Indigenous Peoples?” TheCourt.ca, 30 Oct. 2018,

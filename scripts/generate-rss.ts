@@ -9,26 +9,40 @@ const RSS = require("rss");
 
 const matter = require("gray-matter");
 
+// Only live posts go in the feed: no drafts and no scheduled (future) posts.
+const isPublished = (data: { draft?: boolean; date?: string | Date }) =>
+  !data.draft && new Date(data.date || "").getTime() < Date.now();
+
+// authors are references like `content/authors/logan_anderson.md`
+const authorName = (ref?: string): string =>
+  ref && ref.endsWith(".md") && fs.existsSync(ref)
+    ? matter(fs.readFileSync(ref, "utf8")).data.name || ""
+    : ref || "";
+
 const getPostsSync = (): Post[] => {
   const contentDir = "content/blog";
   const files = getLocalFiles(contentDir);
-  const posts: Array<Post> = files.map((file: string) => {
-    const content = fs.readFileSync(`${file}`, "utf8");
-    const data = matter(content);
-    return {
-      fileName: file.substring(contentDir.length + 1, file.length - 3),
-      fileRelativePath: file,
-      data: {
-        frontmatter: {
-          description: data.data.description || "",
-          title: data.data.title,
-          date: data.data.date || "",
-          author: data.data.author || "",
+  const posts: Array<Post> = files
+    .map((file: string) => ({
+      file,
+      data: matter(fs.readFileSync(`${file}`, "utf8")),
+    }))
+    .filter(({ data }: { data: { data: any } }) => isPublished(data.data))
+    .map(({ file, data }: { file: string; data: any }) => {
+      return {
+        fileName: file.substring(contentDir.length + 1, file.length - 3),
+        fileRelativePath: file,
+        data: {
+          frontmatter: {
+            description: data.data.description || "",
+            title: data.data.title,
+            date: data.data.date || "",
+            author: authorName(data.data.author),
+          },
+          markdownBody: data.content,
         },
-        markdownBody: data.content,
-      },
-    };
-  });
+      };
+    });
   return posts;
 };
 

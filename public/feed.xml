@@ -4,14 +4,54 @@
         <description><![CDATA[Logan's blog]]></description>
         <link>https://logan.codes</link>
         <generator>RSS for Node</generator>
-        <lastBuildDate>Fri, 14 Jul 2023 12:34:21 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 11 Dec 2026 17:54:32 GMT</lastBuildDate>
         <atom:link href="https://logan.codes/feed.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Can a Classifier Chat? Turning Jev into a (Tiny) LLM]]></title>
+            <description><![CDATA[A fun experiment: can Jev, a classifier that picks from a fixed set of choices, behave like a traditional LLM and hold a conversation? I tried one letter at a time, one word at a time, and finally a 1,700-word vocabulary split into categories. It's clearly not what Jev is built for, but here's what worked, what didn't, and why.]]></description>
+            <link>https://logan.codes/blog/can-a-classifier-chat</link>
+            <guid isPermaLink="false">can-a-classifier-chat</guid>
+            <dc:creator><![CDATA[Logan Anderson]]></dc:creator>
+            <pubDate>Sat, 19 Sep 2026 04:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Best Practices for TypeScript Imports]]></title>
+            <description><![CDATA[Learn how to write cleaner, more maintainable TypeScript code with better import practices]]></description>
+            <link>https://logan.codes/blog/beautiful-ts-code</link>
+            <guid isPermaLink="false">beautiful-ts-code</guid>
+            <dc:creator><![CDATA[Logan Anderson]]></dc:creator>
+            <pubDate>Sun, 22 Dec 2024 04:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Tips for Writing Truly Beautiful React Code]]></title>
+            <description><![CDATA[This blog post shares practical tips for writing readable and maintainable React code. It covers key practices such as limiting the number of props in components, using React Context to avoid prop drilling, employing early returns for cleaner conditional rendering, creating custom hooks to manage state, and avoiding renderSomething methods in favor of functional components. The goal is to help developers write code that is easier to understand and modify, benefiting both current and future developers.]]></description>
+            <link>https://logan.codes/blog/beautiful-react-code</link>
+            <guid isPermaLink="false">beautiful-react-code</guid>
+            <dc:creator><![CDATA[Logan Anderson]]></dc:creator>
+            <pubDate>Mon, 22 Jul 2024 03:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[You Need Suspense in Your Next.js App]]></title>
+            <description><![CDATA[Next.js has evolved from a static rendering React framework to a dynamic full-stack solution, with features like page.ts and loading.ts for server-side rendering and loading states. Using Suspense, developers can show static content while fetching dynamic data, improving user experience and page performance.]]></description>
+            <link>https://logan.codes/blog/you-need-suspense</link>
+            <guid isPermaLink="false">you-need-suspense</guid>
+            <dc:creator><![CDATA[Logan Anderson]]></dc:creator>
+            <pubDate>Fri, 21 Jun 2024 03:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Enhancing Real-time Interactivity with Lang Chain: A Critical Look at Vercel AI Package]]></title>
+            <description><![CDATA[Unlocking real-time interactivity with Lang Chain: A critical examination of the limitations in the Vercel AI package and a custom solution using XState. Discover how a state machine approach enhances user engagement and feedback. Learn more about bridging the gap and streamlining your AI-powered applications.]]></description>
+            <link>https://logan.codes/blog/why-im-ditching-vercel-ai</link>
+            <guid isPermaLink="false">why-im-ditching-vercel-ai</guid>
+            <dc:creator><![CDATA[Logan Anderson]]></dc:creator>
+            <pubDate>Tue, 16 Jan 2024 05:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[Ethical Issues in Artificial Intelligence Algorithms]]></title>
             <description><![CDATA[This post discusses the ethical issues related to AI algorithms. It covers concerns such as bias, transparency, and accountability. This post provides examples of these issues, including biased hiring algorithms at Amazon and biased risk assessment algorithms in the Canadian correctional system. It emphasizes the need for awareness and decision-making processes to address these ethical concerns in AI algorithms.]]></description>
             <link>https://logan.codes/blog/ethical-issues-in-artificial-intelligence-algorithms</link>
             <guid isPermaLink="false">ethical-issues-in-artificial-intelligence-algorithms</guid>
-            <dc:creator><![CDATA[content/authors/logan_anderson.md]]></dc:creator>
+            <dc:creator><![CDATA[Logan Anderson]]></dc:creator>
             <pubDate>Thu, 13 Jul 2023 04:00:00 GMT</pubDate>
         </item>
         <item>
@@ -19,7 +59,7 @@
             <description><![CDATA[Discover how to achieve consistent and reliable output from  the ChatGPT API, the advanced language model by OpenAI. Explore the concept of leveraging function calling to ensure predictable responses in JSON format. Learn how function calling allows users to define custom functions and obtain consistent output, enabling easier integration with other systems. Unlock the full potential of ChatGPT and enhance the usability of your applications.]]></description>
             <link>https://logan.codes/blog/achieving-consistent-output-from-chatgpt</link>
             <guid isPermaLink="false">achieving-consistent-output-from-chatgpt</guid>
-            <dc:creator><![CDATA[content/authors/logan_anderson.md]]></dc:creator>
+            <dc:creator><![CDATA[Logan Anderson]]></dc:creator>
             <pubDate>Mon, 03 Jul 2023 04:00:00 GMT</pubDate>
         </item>
         <item>
@@ -27,7 +67,7 @@
             <description><![CDATA[From the very basics, learn what machine learning is in a way that is easy to understand, intuitive, and accessible for all backgrounds. Even if you are a beginner, learn about what is a Machine Learning model, cost function, and gain an intuitive understanding of how a model learns.]]></description>
             <link>https://logan.codes/blog/machine-learning</link>
             <guid isPermaLink="false">machine-learning</guid>
-            <dc:creator><![CDATA[content/authors/logan_anderson.md]]></dc:creator>
+            <dc:creator><![CDATA[Logan Anderson]]></dc:creator>
             <pubDate>Sat, 15 May 2021 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -35,7 +75,7 @@
             <description><![CDATA[Nextjs is a meta framework for React. Nextjs includes static site generation, sever site rendering (ssr), api routes, and many other features. We will explore all these ideas and more in this blog.]]></description>
             <link>https://logan.codes/blog/what-is-nextjs</link>
             <guid isPermaLink="false">what-is-nextjs</guid>
-            <dc:creator><![CDATA[content/authors/logan_anderson.md]]></dc:creator>
+            <dc:creator><![CDATA[Logan Anderson]]></dc:creator>
             <pubDate>Sat, 07 Nov 2020 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -43,7 +83,7 @@
             <description><![CDATA[As someone who is in their fourth year of a double major in math and computer science I want to answer the question Does a math degree help one in the field of software engineering?]]></description>
             <link>https://logan.codes/blog/does-a-math-degree-help-in-software-engineering</link>
             <guid isPermaLink="false">does-a-math-degree-help-in-software-engineering</guid>
-            <dc:creator><![CDATA[content/authors/logan_anderson.md]]></dc:creator>
+            <dc:creator><![CDATA[Logan Anderson]]></dc:creator>
             <pubDate>Sat, 24 Oct 2020 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -51,7 +91,7 @@
             <description><![CDATA[How to add a new action to a tinaCMS form. This brief tutorial will show you how to make a new action specifically,  a delete action.]]></description>
             <link>https://logan.codes/blog/how-to-add-a-new-action-to-a-tinacms-form</link>
             <guid isPermaLink="false">how-to-add-a-new-action-to-a-tinacms-form</guid>
-            <dc:creator><![CDATA[content/authors/logan_anderson.md]]></dc:creator>
+            <dc:creator><![CDATA[Logan Anderson]]></dc:creator>
             <pubDate>Mon, 13 Jul 2020 12:42:46 GMT</pubDate>
         </item>
         <item>
@@ -59,7 +99,7 @@
             <description><![CDATA[How to add an RSS feed for blog posts into a nextjs site. Simple and easy. ]]></description>
             <link>https://logan.codes/blog/rss-feeds-in-a-nextjs-site</link>
             <guid isPermaLink="false">rss-feeds-in-a-nextjs-site</guid>
-            <dc:creator><![CDATA[content/authors/logan_anderson.md]]></dc:creator>
+            <dc:creator><![CDATA[Logan Anderson]]></dc:creator>
             <pubDate>Sat, 13 Jun 2020 16:51:25 GMT</pubDate>
         </item>
         <item>
@@ -67,7 +107,7 @@
             <description><![CDATA[Learn more about Markdown and what it is]]></description>
             <link>https://logan.codes/blog/markdown</link>
             <guid isPermaLink="false">markdown</guid>
-            <dc:creator><![CDATA[content/authors/logan_anderson.md]]></dc:creator>
+            <dc:creator><![CDATA[Logan Anderson]]></dc:creator>
             <pubDate>Sun, 31 May 2020 00:00:00 GMT</pubDate>
         </item>
     </channel>
