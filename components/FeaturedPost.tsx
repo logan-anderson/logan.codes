@@ -12,31 +12,31 @@ export const FeaturedPost: React.FC<Props> = ({ post }) => {
   const href = `/blog/${post.fileName}`;
 
   return (
-    <article className="relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-8 shadow-lg dark:border-gray-700 dark:bg-gray-900 sm:p-10">
+    <article className="nb-card relative overflow-hidden p-7 text-nb-ink sm:p-10">
       <div className="flex flex-col gap-4">
         {tags?.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {tags.map((tag) => (
-              <span
-                key={tag}
-                className="text-sm font-medium text-blue-600 dark:text-blue-400"
-              >
+              <span key={tag} className="nb-tag">
                 {tag}
               </span>
             ))}
           </div>
         )}
-        <h3 className="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-3xl">
-          <Link href={href} className="hover:text-blue-600 dark:hover:text-blue-400">
+        <h3 className="text-2xl sm:text-4xl">
+          <Link
+            href={href}
+            className="nb-focus decoration-nb-blue decoration-[4px] underline-offset-4 hover:underline"
+          >
             {title}
           </Link>
         </h3>
         {description && (
-          <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-300 line-clamp-3">
+          <p className="text-lg leading-relaxed text-nb-muted line-clamp-3">
             {description}
           </p>
         )}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-500 dark:text-gray-400">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-bold text-nb-muted">
           {dateLabel && (
             <time dateTime={date}>{dateLabel}</time>
           )}
@@ -46,11 +46,11 @@ export const FeaturedPost: React.FC<Props> = ({ post }) => {
         <div className="mt-2">
           <Link
             href={href}
-            className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition-colors duration-200"
+            className="nb-btn"
           >
             Read article
             <svg
-              className="ml-2 w-4 h-4"
+              className="w-4 h-4"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"

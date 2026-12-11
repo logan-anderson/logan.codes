@@ -18,6 +18,7 @@ import {
 } from "~/utils/posts";
 import type { BlogPostWithBody } from "~/utils/posts";
 import { toCardPost } from "~/utils/cardPost";
+import { SectionHeading } from "~/components/SectionHeading";
 
 interface PageProps {
   post: BlogPostWithBody;
@@ -42,12 +43,10 @@ const BlogPage = ({ post }: PageProps) => {
             <PostBody source={post.body} />
             <Comments />
           </div>
-          <div className="text-center">
-            <h2 className="text-3xl leading-9 tracking-tight font-extrabold text-gray-900 dark:text-white sm:text-4xl sm:leading-10">
-              Read more
-            </h2>
+          <div className="mt-16">
+            <SectionHeading color="var(--nb-red)">Read more</SectionHeading>
           </div>
-          <div className="mt-12 grid gap-5 max-w-lg mx-auto lg:grid-cols-3 lg:max-w-none">
+          <div className="mt-12 grid gap-8 max-w-lg mx-auto lg:grid-cols-3 lg:max-w-none">
             {post.featurePosts.map((featured) => (
               <BlogCard key={featured.slug} post={toCardPost(featured, 2)} />
             ))}

@@ -19,18 +19,20 @@ export interface NavProps {
 const AppIcon: React.FC<{
   icon: any;
   link: string;
+  label: string;
   disableMargin?: boolean;
 }> = (props) => {
   return (
     <a
       href={props.link}
-      className={`inline-block ${
+      aria-label={props.label}
+      className={`nb-navlink nb-focus inline-flex items-center justify-center !p-1.5 ${
         props.disableMargin ? "" : "ml-1"
-      } text-blue-900 dark:text-blue-100 hover:text-blue-700 hover:scale-110 transform transition-all duration-200`}
+      }`}
       target="_blank"
       rel="noreferrer"
     >
-      <FontAwesomeIcon icon={props.icon} className="inline-block h-5" />
+      <FontAwesomeIcon icon={props.icon} className="inline-block h-5 w-5" />
     </a>
   );
 };
@@ -43,63 +45,59 @@ const NavBar = () => {
   const [showMobile, setShowMobile] = useState(false);
   return (
     <>
-      <div className="sticky top-0 z-20 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm">
-        <div className="max-w-3xl mx-auto my-2 px-4 sm:px-6 lg:px-8 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800">
-          <nav className="relative flex items-center justify-between py-3">
-            <Link href="/" aria-label="Home" className="no-underline mr-2">
-              <strong className="text-blue-600 text-2xl font-bold hover:text-blue-700 transition-colors duration-200">
-                {"<Home/>"}
-              </strong>
+      <div className="sticky top-0 z-20 pt-3 pb-2">
+        <div className="nb-sketch max-w-4xl mx-auto px-3 sm:px-5 border-[3px] border-nb-ink bg-nb-surface shadow-nb-sm">
+          <nav className="relative flex items-center justify-between py-2.5">
+            <Link
+              href="/"
+              aria-label="Home"
+              className="nb-focus nb-sketch mr-2 inline-block -rotate-2 border-[3px] border-black bg-nb-yellow px-2.5 py-0.5 text-xl font-bold text-black shadow-[3px_3px_0_#000] transition-transform hover:rotate-0"
+            >
+              {"<Home/>"}
             </Link>
             {/* <BlobButton>Hi</BlobButton> */}
 
             <div className="hidden md:flex md:items-center">
-              <div className="flex items-center gap-8">
+              <div className="flex items-center gap-3 lg:gap-4">
                 <AboutFlyout className="text-center" />
                 <Link
                   href="/blog"
-                  className={`font-medium px-3 py-2 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 dark:hover:text-gray-200 transition-all duration-200 ${
-                    blogActive
-                      ? "text-gray-900 dark:text-gray-200 bg-gray-50 dark:bg-gray-800"
-                      : ""
-                  }`}
+                  className="nb-navlink"
+                  aria-current={blogActive ? "page" : undefined}
                 >
                   Blog
                 </Link>
                 <Link
                   href="/projects"
-                  className={`font-medium px-3 py-2 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 dark:hover:text-gray-200 transition-all duration-200 ${
-                    projectsActive
-                      ? "text-gray-900 dark:text-gray-200 bg-gray-50 dark:bg-gray-800"
-                      : ""
-                  }`}
+                  className="nb-navlink"
+                  aria-current={projectsActive ? "page" : undefined}
                 >
                   Projects
                 </Link>
                 <Link
                   href="/experience"
-                  className={`font-medium px-3 py-2 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 dark:hover:text-gray-200 transition-all duration-200 ${
-                    experienceActive
-                      ? "text-gray-900 dark:text-gray-200 bg-gray-50 dark:bg-gray-800"
-                      : ""
-                  }`}
+                  className="nb-navlink"
+                  aria-current={experienceActive ? "page" : undefined}
                 >
                   Experience
                 </Link>
               </div>
 
-              <div className="flex items-center space-x-4 ml-6 pl-6 border-l dark:border-gray-800">
+              <div className="flex items-center gap-1 ml-4 pl-4 border-l-[3px] border-nb-ink">
                 <AppIcon
                   icon={faGithub}
                   link="https://github.com/logan-anderson"
+                  label="GitHub"
                 />
                 <AppIcon
                   icon={faTwitter}
                   link="https://twitter.com/logan_codes"
+                  label="Twitter"
                 />
                 <AppIcon
                   icon={faLinkedin}
                   link="https://www.linkedin.com/in/logan-anderson-tech/"
+                  label="LinkedIn"
                 />
               </div>
             </div>
@@ -107,7 +105,8 @@ const NavBar = () => {
             <div className="flex items-center md:hidden">
               <button
                 type="button"
-                className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-500 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+                className="nb-focus nb-sketch border-[3px] border-nb-ink bg-nb-yellow p-1.5 text-black shadow-[3px_3px_0_var(--nb-ink)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
+                aria-label="Open menu"
                 onClick={() => setShowMobile(true)}
               >
                 <svg
@@ -141,11 +140,8 @@ const MobileMenuItem = (props: {
   return (
     <Link
       href={props.href}
-      className={`block rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 ${
-        props.active
-          ? "bg-gray-50 text-blue-600 dark:bg-gray-700 dark:text-blue-400"
-          : ""
-      }`}
+      className="nb-navlink block text-lg"
+      aria-current={props.active ? "page" : undefined}
       role="menuitem"
     >
       {props.title}
@@ -174,17 +170,17 @@ export const MobileNav: React.FC<NavProps> = ({
     >
       {(ref) => (
         <div ref={ref} className="p-4 transition transform md:hidden">
-          <div className="rounded-xl shadow-lg ring-1 ring-black ring-opacity-5 bg-white dark:bg-gray-800 divide-y divide-gray-100 dark:divide-gray-700 max-w-5xl mx-auto">
+          <div className="nb-card divide-y-[3px] divide-nb-ink max-w-5xl mx-auto">
             <div className="px-5 pt-4 pb-3 flex items-center justify-between">
               <Link href="/" aria-label="Home" className="no-underline">
-                <strong className="text-blue-600 h-8 w-auto sm:h-10 no-underline text-3xl">
+                <span className="nb-sketch inline-block -rotate-2 border-[3px] border-black bg-nb-yellow px-2.5 py-0.5 text-2xl font-bold text-black shadow-[3px_3px_0_#000]">
                   {"<Home/>"}
-                </strong>
+                </span>
               </Link>
               <div className="-mr-2">
                 <button
                   type="button"
-                  className="inline-flex items-center justify-center p-2 rounded-lg text-gray-400 hover:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="nb-focus nb-sketch inline-flex items-center justify-center border-[3px] border-nb-ink bg-nb-red p-1.5 text-black"
                   aria-label="Close menu"
                   onClick={() => setShowMobile(false)}
                 >
@@ -221,18 +217,21 @@ export const MobileNav: React.FC<NavProps> = ({
                 href="/experience"
                 active={experienceActive}
               />
-              <div className="block px-4 py-3 mt-2 rounded-lg text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-200 dark:hover:bg-gray-700 transition duration-150 ease-in-out">
+              <div className="flex gap-2 px-1 pt-3 mt-2">
                 <AppIcon
                   icon={faGithub}
                   link="https://github.com/logan-anderson"
+                  label="GitHub"
                 />
                 <AppIcon
                   icon={faTwitter}
                   link="https://twitter.com/logan_codes"
+                  label="Twitter"
                 />
                 <AppIcon
                   icon={faLinkedin}
                   link="https://www.linkedin.com/in/logan-anderson-tech/"
+                  label="LinkedIn"
                 />
               </div>
             </div>

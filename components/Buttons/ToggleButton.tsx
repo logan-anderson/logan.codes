@@ -1,5 +1,3 @@
-import classNames from "classnames";
-
 const ToggleButton = ({
   active,
   children,
@@ -11,17 +9,10 @@ const ToggleButton = ({
 }) => {
   return (
     <button
-      style={{
-        outline: 0,
-      }}
+      type="button"
       onClick={clickAction}
-      className={classNames(
-        "py-2 px-4 m-2 border border-blue-500 rounded-full",
-        {
-          "bg-transparent text-blue-700": !active,
-          "bg-blue-500 text-white": active,
-        }
-      )}
+      aria-pressed={Boolean(active)}
+      className="nb-chip m-1.5"
     >
       {children}
     </button>

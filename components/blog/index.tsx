@@ -22,7 +22,7 @@ export const BlogHeader: React.FC = () => (
               y={0}
               width={4}
               height={4}
-              className="text-gray-200 dark:text-gray-800"
+              className="text-nb-yellow"
               fill="currentColor"
             />
           </pattern>
@@ -54,7 +54,7 @@ export const BlogHeader: React.FC = () => (
               y={0}
               width={4}
               height={4}
-              className="text-gray-200 dark:text-gray-800"
+              className="text-nb-yellow"
               fill="currentColor"
             />
           </pattern>
@@ -86,7 +86,7 @@ export const BlogHeader: React.FC = () => (
               y={0}
               width={4}
               height={4}
-              className="text-gray-200 dark:text-gray-800"
+              className="text-nb-yellow"
               fill="currentColor"
             />
           </pattern>

@@ -2,6 +2,7 @@ const defaultTheme = require("tailwindcss/defaultTheme");
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  // no dark theme; "class" keeps dark: utilities inert (never follows system setting)
   darkMode: ["class"],
   content: [
     "./components/**/*.ts*",
@@ -11,41 +12,19 @@ module.exports = {
   ],
   theme: {
     extend: {
-      typography(theme) {
-        return {
-          dark: {
-            css: {
-              color: theme("colors.gray.300"),
-              '[class~="lead"]': { color: theme("colors.gray.400") },
-              a: { color: theme("colors.gray.100") },
-              strong: { color: theme("colors.gray.100") },
-              "ul > li::before": { backgroundColor: theme("colors.gray.700") },
-              hr: { borderColor: theme("colors.gray.800") },
-              blockquote: {
-                color: theme("colors.gray.100"),
-                borderLeftColor: theme("colors.gray.800"),
-              },
-              h1: { color: theme("colors.gray.100") },
-              h2: { color: theme("colors.gray.100") },
-              h3: { color: theme("colors.gray.100") },
-              h4: { color: theme("colors.gray.100") },
-              code: { color: theme("colors.gray.100") },
-              "a code": { color: theme("colors.gray.100") },
-              pre: {
-                color: theme("colors.gray.200"),
-                backgroundColor: theme("colors.gray.800"),
-              },
-              thead: {
-                color: theme("colors.gray.100"),
-                borderBottomColor: theme("colors.gray.700"),
-              },
-              "tbody tr": { borderBottomColor: theme("colors.gray.800") },
-            },
-          },
-        };
-      },
       fontFamily: {
         sans: ["Inter var", ...defaultTheme.fontFamily.sans],
+        grotesk: [
+          "var(--font-grotesk)",
+          "Space Grotesk",
+          ...defaultTheme.fontFamily.sans,
+        ],
+        hand: ["var(--font-hand)", "Caveat", "cursive"],
+      },
+      boxShadow: {
+        nb: "8px 8px 0 0 var(--nb-ink)",
+        "nb-md": "6px 6px 0 0 var(--nb-ink)",
+        "nb-sm": "4px 4px 0 0 var(--nb-ink)",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -53,6 +32,18 @@ module.exports = {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
+        nb: {
+          yellow: "#FFEB3B",
+          red: "#FF5252",
+          blue: "#2196F3",
+          green: "#4CAF50",
+          orange: "#FF9800",
+          black: "#000000",
+          paper: "var(--nb-paper)",
+          ink: "var(--nb-ink)",
+          surface: "var(--nb-surface)",
+          muted: "var(--nb-muted)",
+        },
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {
@@ -99,7 +90,6 @@ module.exports = {
 
   variants: {
     extend: {
-      typography: ["dark"],
       fontWeight: ["hover"],
     },
   },

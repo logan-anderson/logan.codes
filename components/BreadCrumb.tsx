@@ -6,7 +6,7 @@ const ListItem = ({ text }: { text: string }) => {
       <div className="flex items-center space-x-4">
         {/* Heroicon name: chevron-right */}
         <svg
-          className="flex-shrink-0 h-5 w-5 text-gray-400"
+          className="flex-shrink-0 h-5 w-5 text-nb-ink"
           aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 20 20"
@@ -18,8 +18,8 @@ const ListItem = ({ text }: { text: string }) => {
             clipRule="evenodd"
           />
         </svg>
-        <div className="text-sm leading-5 font-medium text-gray-500 hover:text-gray-700 transition duration-150 ease-in-out">
-          {text}
+        <div className="nb-chip max-w-[14rem] sm:max-w-xs truncate !text-sm !py-1">
+          <span className="truncate">{text}</span>
         </div>
       </div>
     </li>
@@ -41,12 +41,12 @@ export const BreadCrumb = ({
   links?: { href?: string; label: string }[];
 }) => {
   return (
-    <nav className="flex my-6 " aria-label="Breadcrumb">
-      <ol className="flex items-center space-x-4 mx-auto">
+    <nav className="flex my-8" aria-label="Breadcrumb">
+      <ol className="flex flex-wrap items-center justify-center gap-y-3 space-x-4 mx-auto">
         <Link href={"/"}>
           <li>
             <div>
-              <div className="text-gray-400 hover:text-gray-500">
+              <div className="nb-chip !p-1.5 !bg-nb-yellow !text-black">
                 {/* Heroicon name: home */}
                 <svg
                   className="flex-shrink-0 h-5 w-5 transition duration-150 ease-in-out"

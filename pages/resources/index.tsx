@@ -2,6 +2,9 @@ import Layout from "~/components/layout/Layout";
 import Collapsible from "react-collapsible";
 
 import categoriesData from "../../content/resources.json";
+import { SectionHeading } from "~/components/SectionHeading";
+
+const FILLS = ["var(--nb-yellow)", "var(--nb-blue)", "var(--nb-green)", "var(--nb-red)", "var(--nb-orange)"];
 
 interface Entry {
   id: string;
@@ -23,22 +26,38 @@ const ResourcesPage = () => {
   return (
     <Layout preview={false} title="Resources">
       <div className="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">
-          Resources
-        </h1>
+        <div className="mb-12">
+          <SectionHeading as="h1" color="var(--nb-blue)" tilt="rotate-1">
+            Resources
+          </SectionHeading>
+        </div>
 
-        <div className="space-y-4">
-          {categories.map((cat) => (
+        <div className="space-y-6">
+          {categories.map((cat, i) => (
             <Collapsible
               key={cat.id}
-              trigger={cat.label}
-              className="rounded-lg border border-gray-200 dark:border-gray-700"
-              openedClassName="rounded-lg border border-gray-200 dark:border-gray-700"
-              triggerClassName="w-full px-6 py-4 flex items-center justify-between text-lg font-medium text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors duration-150"
-              triggerOpenedClassName="w-full px-6 py-4 flex items-center justify-between text-lg font-medium text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-800 rounded-t-lg"
+              trigger={
+                <span className="flex w-full items-center justify-between gap-4">
+                  <span className="flex items-center gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="h-4 w-4 shrink-0 rounded-full border-[3px] border-black"
+                      style={{ background: FILLS[i % FILLS.length] }}
+                    />
+                    {cat.label}
+                  </span>
+                  <span aria-hidden="true" className="nb-chevron text-2xl leading-none">
+                    +
+                  </span>
+                </span>
+              }
+              className="nb-card block overflow-hidden"
+              openedClassName="nb-card block overflow-hidden"
+              triggerClassName="nb-focus block w-full cursor-pointer px-6 py-4 text-lg font-bold hover:bg-nb-yellow hover:text-black transition-colors duration-100"
+              triggerOpenedClassName="nb-focus nb-open block w-full cursor-pointer px-6 py-4 text-lg font-bold bg-nb-yellow text-black border-b-[3px] border-black"
               transitionTime={200}
             >
-              <div className="p-6 bg-white dark:bg-gray-900 rounded-b-lg">
+              <div className="p-6">
                 <ul className="space-y-3">
                   {cat.entries.map((ent) => (
                     <li key={ent.id}>
@@ -46,7 +65,7 @@ const ResourcesPage = () => {
                         href={ent.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-150"
+                        className="nb-link"
                       >
                         {ent.label}
                       </a>

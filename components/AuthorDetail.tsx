@@ -62,7 +62,7 @@ export const Author: React.FC<{
         <div className="flex-shrink-0">
           <a href="/">
             <img
-              className="h-10 w-10 rounded-full"
+              className="h-12 w-12 rounded-full border-[3px] border-black bg-nb-yellow"
               // src="/img/IMG_1106.jpeg"
               // src="/img/IMG_0882_E.jpg"
               width="40px"
@@ -73,13 +73,13 @@ export const Author: React.FC<{
           </a>
         </div>
         <div className="ml-3">
-          <p className="text-sm leading-5 font-medium text-gray-900 dark:text-gray-300">
-            <Link href="/about" className="hover:underline">
+          <p className="!my-0 text-base leading-5 font-bold">
+            <Link href="/about" className="nb-link">
               {/* TODO: about about me page and have this link to it */}
               {author?.name || "Logan Anderson"}
             </Link>
           </p>
-          <div className="flex text-sm leading-5 text-gray-500 dark:text-gray-400">
+          <div className="mt-2 flex text-sm font-medium leading-5 text-nb-muted">
             <time dateTime={post?.date || new Date().toDateString()}>
               {new Date(post?.date || "").toDateString()}
             </time>
@@ -88,15 +88,15 @@ export const Author: React.FC<{
           </div>
         </div>
         <div className="ml-3">
-          <div className="flex space-x-6">
+          <div className="flex gap-2">
             {social.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
-                className="text-gray-400 hover:text-gray-500"
+                className="nb-navlink nb-focus inline-flex !p-1.5"
               >
                 <span className="sr-only">{item.name}</span>
-                <item.icon className="h-6 w-6" aria-hidden="true" />
+                <item.icon className="h-5 w-5" aria-hidden="true" />
               </a>
             ))}
           </div>

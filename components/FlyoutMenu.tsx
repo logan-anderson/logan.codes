@@ -11,12 +11,12 @@ const FlyoutMenuItem: React.FC<FlyoutMenuProps> = (props) => {
   return (
     <Link
       href={props.href}
-      className="-m-3 p-3 block rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 transition ease-in-out duration-150"
+      className="nb-focus nb-round -m-3 p-3 block border-[3px] border-transparent hover:border-nb-ink hover:bg-nb-yellow hover:text-black hover:shadow-[3px_3px_0_var(--nb-ink)] transition-colors duration-100 group/item"
     >
-      <p className="text-base font-medium text-gray-900 dark:text-gray-100">
+      <p className="text-base font-bold">
         {props.label}
       </p>
-      <p className="mt-1 text-sm text-gray-500 dark:text-gray-300">
+      <p className="mt-1 text-sm text-nb-muted group-hover/item:text-black">
         {props.text}
       </p>
     </Link>
@@ -75,11 +75,8 @@ export const AboutFlyout: React.FC<{
           setShow(!show);
         }}
         type="button"
-        className={`group rounded-md inline-flex items-center text-base font-medium hover:text-gray-900 dark:hover:text-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 ${
-          show
-            ? "text-gray-900 dark:text-gray-300"
-            : "text-gray-700 dark:text-gray-200"
-        }`}
+        aria-expanded={show}
+        className="nb-navlink group inline-flex items-center"
       >
         <span>About</span>
         {/*
@@ -87,12 +84,8 @@ export const AboutFlyout: React.FC<{
   Item active: "text-gray-600", Item inactive: "text-gray-400"
       */}
         <svg
-          className={`ml-2 h-5 w-5 transform transition-transform duration-150 ${
+          className={`ml-1 h-5 w-5 transform transition-transform duration-150 ${
             show ? "rotate-180" : ""
-          } ${
-            show
-              ? "text-gray-600 dark:text-gray-300"
-              : "text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300"
           }`}
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 20 20"
@@ -121,8 +114,8 @@ export const AboutFlyout: React.FC<{
             absolute && "absolute left-1/2 -translate-x-1/2"
           } z-10 transform mt-3 px-2 w-screen max-w-xs sm:px-0 text-left`}
         >
-          <div className="rounded-lg shadow-lg ring-1 ring-black ring-opacity-5 overflow-hidden">
-            <div className="relative grid gap-6 bg-white dark:bg-gray-800 px-5 py-6 sm:gap-8 sm:p-8">
+          <div className="nb-card overflow-hidden">
+            <div className="relative grid gap-6 px-5 py-6 sm:gap-7 sm:p-7">
               {FlyoutMenuItems.map((item, i) => (
                 <FlyoutMenuItem key={i} {...item} />
               ))}

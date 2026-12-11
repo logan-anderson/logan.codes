@@ -5,27 +5,28 @@ import Link from "next/link";
 export const ProjectCard: React.FC<{ project: Projects }> = ({ project }) => {
   return (
     <div className="p-4">
-      <Link href={`/projects/${project.slug}`}>
-        <div className="group relative h-full overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-300 hover:border-gray-300 dark:border-gray-800 dark:bg-gray-800/50 dark:hover:border-gray-700">
+      <Link href={`/projects/${project.slug}`} className="nb-focus block h-full">
+        <div className="nb-card nb-lift group relative h-full overflow-hidden text-nb-ink">
           {project.imgUrl && (
-            <div className="relative aspect-[16/9] w-full overflow-hidden">
+            <div className="relative aspect-[16/9] w-full overflow-hidden border-b-[3px] border-nb-ink">
               <img
                 alt={project.label}
                 src={project.imgUrl}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             </div>
           )}
 
           <div className="p-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
+              <h2 className="text-2xl">
                 {project.label}
               </h2>
               {project.fromGithub && (
                 <svg
-                  className="h-5 w-5 text-gray-600 dark:text-gray-400"
+                  className="h-6 w-6"
+                  aria-label="GitHub project"
+                  role="img"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                 >
@@ -34,7 +35,7 @@ export const ProjectCard: React.FC<{ project: Projects }> = ({ project }) => {
               )}
             </div>
 
-            <p className="mt-4 text-sm text-gray-600 dark:text-gray-300">
+            <p className="mt-4 text-base text-nb-muted">
               {project.excerpt}
             </p>
           </div>

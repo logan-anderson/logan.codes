@@ -11,7 +11,7 @@ export function Comments() {
     script.setAttribute("async", "true");
     script.setAttribute("repo", "logan-anderson/blog-nextjs-tina-tailwind");
     script.setAttribute("issue-term", "pathname");
-    script.setAttribute("theme", "github-dark");
+    script.setAttribute("theme", "github-light");
 
     commentsSection?.current?.appendChild(script);
   }, []);

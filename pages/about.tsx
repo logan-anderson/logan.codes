@@ -7,14 +7,14 @@ const AboutPage: React.FC = () => {
     <Layout title="About" preview={false}>
       <div className="relative">
         <div className="lg:absolute lg:inset-0">
-          <div className="lg:absolute lg:inset-y-0 lg:left-0 lg:w-1/2">
+          <div className="mt-8 lg:mt-0 lg:absolute lg:inset-y-12 lg:left-4 lg:w-[calc(50%-2rem)] lg:-rotate-1">
             <div
               style={{
                 objectPosition: "50% 20%",
               }}
             >
               <Image
-                className="h-56 w-full object-cover lg:absolute lg:h-full"
+                className="h-64 w-full object-cover nb-round border-[3px] border-black shadow-nb lg:absolute lg:h-full"
                 src={logan_katie_pic}
                 alt="Logan and his girlfriend katie"
                 placeholder="blur"
@@ -25,9 +25,7 @@ const AboutPage: React.FC = () => {
         <div className="relative pt-12 pb-16 px-4 sm:pt-16 sm:px-6 lg:px-8 lg:max-w-7xl lg:mx-auto lg:grid lg:grid-cols-2">
           <div className="lg:col-start-2 lg:pl-8">
             <div className="text-base max-w-prose mx-auto lg:max-w-lg lg:ml-auto lg:mr-0">
-              <h2 className="leading-6 text-blue-600 font-semibold tracking-wide uppercase">
-                About me
-              </h2>
+              <h1 className="nb-tag -rotate-2 !text-base">About me</h1>
               {/* <h3 className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
                 Programming Languages and technologies
               </h3> */}
@@ -36,7 +34,7 @@ const AboutPage: React.FC = () => {
                 Dictum urna sed consectetur neque tristique pellentesque.
                 Blandit amet, sed aenean erat arcu morbi.
               </p> */}
-              <div className="mt-5 prose prose-blue dark:prose-dark text-gray-500">
+              <div className="mt-5 prose">
                 <h3>Programming Languages and Technologies</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <ul>
@@ -86,14 +84,14 @@ const AboutPage: React.FC = () => {
                   <img
                     src="https://github-readme-stats.vercel.app/api?username=logan-anderson&count_private=true&show_icons=true&hide=stars"
                     alt="Github stats"
-                    className="w-full"
+                    className="w-full !border-0 !shadow-none !rounded-none"
                   />
                 </div>
                 <div>
                   <img
                     src="https://github-readme-stats.vercel.app/api/top-langs/?username=logan-anderson&layout=compact"
                     alt="Github language stats"
-                    className="w-full"
+                    className="w-full !border-0 !shadow-none !rounded-none"
                   />
                 </div>
               </div>

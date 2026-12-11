@@ -5,6 +5,12 @@ import { RESUME_INFO, WorkExperience } from "~/data/resume";
 import Link from "next/link";
 import Image from "next/image";
 
+const STICKER_COLORS = [
+  "var(--nb-yellow)",
+  "var(--nb-red)",
+  "var(--nb-blue)",
+];
+
 export const Card = React.memo(
   ({
     experience,
@@ -21,10 +27,8 @@ export const Card = React.memo(
       onMouseEnter={() => setHovered(index)}
       onMouseLeave={() => setHovered(null)}
       className={cn(
-        "rounded-lg shadow-lg overflow-hidden h-60 md:h-96 w-full transition duration-500 ease-in-out transform hover:scale-105 relative",
-        hovered !== null &&
-          hovered !== index &&
-          "blur-sm scale-[0.98] opacity-70"
+        "nb-card nb-lift overflow-hidden isolate h-72 md:h-96 w-full relative",
+        hovered !== null && hovered !== index && "md:opacity-80"
       )}
     >
       {/* Background image - only visible when not hovered */}
@@ -39,6 +43,7 @@ export const Card = React.memo(
             src={experience.img}
             alt={`${experience.company} background`}
             fill
+            sizes="(min-width: 1024px) 33vw, 100vw"
             className="object-cover"
           />
         </div>
@@ -49,38 +54,41 @@ export const Card = React.memo(
         className="absolute inset-0 flex flex-col p-6 transition-opacity duration-300 justify-start items-start"
         style={{ backgroundColor: experience.img ? "transparent" : "" }}
       >
-        <h3 className="text-xl font-extrabold text-gray-900  mb-2">
-          {experience.company}
-        </h3>
-        <div className="text-lg font-semibold text-gray-800 ">
-          {experience.title}
-        </div>
-        <div className="text-sm font-medium text-gray-800">
-          {experience.dates}
+        <div
+          className={cn(
+            "border-[3px] border-black px-4 py-2 text-black shadow-[4px_4px_0_#000]",
+            index % 2 === 0 ? "-rotate-1 nb-round" : "rotate-1 nb-round-alt"
+          )}
+          style={{ background: STICKER_COLORS[index % STICKER_COLORS.length] }}
+        >
+          <h3 className="text-2xl mb-1">{experience.company}</h3>
+          <div className="text-base font-bold">{experience.title}</div>
+          <div className="text-sm font-medium">{experience.dates}</div>
         </div>
       </div>
 
       {/* Hover view - details */}
       <div
         className={cn(
-          "absolute inset-0 bg-white dark:bg-gray-700 flex flex-col p-6 transition-all duration-300",
+          "absolute inset-0 bg-nb-surface text-nb-ink flex flex-col p-6 transition-all duration-200 motion-reduce:transition-none",
           hovered === index
             ? "opacity-100 transform-none"
             : "opacity-0 translate-y-8"
         )}
       >
-        <h3 className="text-xl md:text-2xl font-semibold mb-1">
+        <h3 className="text-xl md:text-2xl mb-1">
           {experience.url || experience.moreInfoLink ? (
             <Link
               href={experience.url || experience.moreInfoLink || "#"}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 hover:underline flex items-center"
+              className="nb-link inline-flex items-center"
               onClick={(e) => e.stopPropagation()}
             >
               {experience.company}
               <svg
                 className="ml-1 w-4 h-4"
+                aria-hidden="true"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -94,18 +102,22 @@ export const Card = React.memo(
               </svg>
             </Link>
           ) : (
-            <span className="text-gray-900 dark:text-gray-200">
+            <span>
               {experience.company}
             </span>
           )}
         </h3>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+        <p className="text-sm font-bold text-nb-muted mb-4">
           {experience.dates}
         </p>
-        <ul className="space-y-2 text-sm text-gray-500 dark:text-gray-300 flex-1 overflow-y-auto">
+        <ul className="space-y-2 text-sm text-nb-ink flex-1 overflow-y-auto">
           {experience.bullets.map((bullet, i) => (
             <li key={i} className="flex items-start">
-              <span className="text-blue-600 mr-2">•</span>
+              <span
+                aria-hidden="true"
+                className="mr-2 mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full border-2 border-nb-ink"
+                style={{ background: STICKER_COLORS[index % STICKER_COLORS.length] }}
+              />
               <span>{bullet.content}</span>
             </li>
           ))}
@@ -115,7 +127,7 @@ export const Card = React.memo(
             href={experience.moreInfoLink || experience.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition-colors duration-200"
+            className="nb-btn mt-4 self-start !px-3 !py-1.5 text-sm"
             onClick={(e) => e.stopPropagation()}
           >
             Learn More

@@ -3,14 +3,22 @@ import { RESUME_INFO } from "~/data/resume";
 import Link from "next/link";
 
 import Layout from "../../components/layout/Layout";
+import { SectionHeading } from "~/components/SectionHeading";
+
+const DOT_COLORS = ["var(--nb-yellow)", "var(--nb-red)", "var(--nb-blue)", "var(--nb-green)", "var(--nb-orange)"];
 
 const ALL_HISTORY = [...RESUME_INFO.experience, ...RESUME_INFO.education];
 
 const WorkHistory = () => {
   return (
     <Layout preview={false} title="Work History">
-      <div className="max-w-prose mx-auto">
-        <ol className="relative border-l border-gray-200 dark:border-gray-700">
+      <div className="max-w-prose mx-auto pt-8">
+        <div className="mb-14">
+          <SectionHeading as="h1" color="var(--nb-orange)">
+            Work History
+          </SectionHeading>
+        </div>
+        <ol className="relative ml-4 border-l-[3px] border-dashed border-nb-ink">
           {ALL_HISTORY.map((item, index) => {
             const description =
               item.bullets.length === 1 ? (
@@ -23,41 +31,32 @@ const WorkHistory = () => {
                 </ul>
               );
             return (
-              <li className="ml-6" key={index}>
-                <span className="absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-8 ring-white dark:ring-gray-900 dark:bg-blue-900">
-                  <item.Icon className="w-3 h-3 text-blue-800 dark:text-blue-300" />
+              <li className="nb-card relative mb-10 ml-10 p-6" key={index}>
+                <span
+                  className="absolute -left-[3.6rem] top-5 flex h-9 w-9 items-center justify-center rounded-full border-[3px] border-black text-black"
+                  style={{ background: DOT_COLORS[index % DOT_COLORS.length] }}
+                >
+                  <item.Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <h3 className="mb-1 text-lg font-semibold text-gray-900 dark:text-white">
+                <h2 className="mb-2 text-xl sm:text-2xl">
                   {item.title}{" "}
                   {"company" in item && (
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      className="text-blue-600 hover:underline"
-                    >
+                    <a href={item.url} target="_blank" className="nb-link">
                       @ {item.company}
                     </a>
                   )}
-                </h3>
-                <time className="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">
+                </h2>
+                <time className="block mb-3 text-sm font-bold leading-none text-nb-muted">
                   {"company" in item ? item.company : item.degree}
                   {"dates" in item && ` | ${item.dates}`}
                 </time>
-                <div className="text-base font-normal text-gray-500 dark:text-gray-400 prose dark:prose-dark">
+                <div className="text-base font-normal prose">
                   {description}
                 </div>
                 {item.moreInfoLink && (
-                  <Link href={item.moreInfoLink}>
-                    <button
-                      type="button"
-                      className="my-4 inline-flex items-center gap-x-1.5 rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-                    >
-                      See More
-                      <ArrowRightIcon
-                        className="-mr-0.5 h-5 w-5"
-                        aria-hidden="true"
-                      />
-                    </button>
+                  <Link href={item.moreInfoLink} className="nb-btn mt-5 !px-4 !py-2 text-sm">
+                    See More
+                    <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 )}
               </li>

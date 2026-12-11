@@ -321,29 +321,29 @@ export const JevStage: React.FC<{ stage?: JevStageName }> = ({ stage = "words" }
   return (
     <div
       ref={ref}
-      className="not-prose my-10 rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900"
+      className="not-prose nb-card my-10 overflow-hidden"
     >
       {/* Header */}
-      <div className="flex items-center justify-between gap-2 border-b border-gray-200 px-4 py-3 dark:border-gray-700">
-        <div className="flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-gray-100">
-          <span className="inline-flex h-2 w-2 rounded-full bg-blue-500" />
+      <div className="flex items-center justify-between gap-2 border-b-[3px] border-black bg-nb-yellow px-4 py-3 text-black">
+        <div className="flex items-center gap-2 text-sm font-bold">
+          <span className="inline-flex h-2.5 w-2.5 rounded-full border-2 border-black bg-nb-blue" />
           {script.title}
         </div>
-        <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
+        <div className="flex items-center gap-3 text-xs font-medium text-black">
           <span className="tabular-nums">
-            Jev calls: <span className="font-semibold text-gray-900 dark:text-gray-100">{callCount}</span>
+            Jev calls: <span className="font-bold">{callCount}</span>
           </span>
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
-            className="rounded border border-gray-200 px-2 py-0.5 hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-800"
+            className="nb-chip !bg-white !text-black !border-black !shadow-[2px_2px_0_#000] !px-2 !py-0.5 !text-xs"
           >
             {paused ? "Play" : "Pause"}
           </button>
           <button
             type="button"
             onClick={restart}
-            className="rounded border border-gray-200 px-2 py-0.5 hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-800"
+            className="nb-chip !bg-white !text-black !border-black !shadow-[2px_2px_0_#000] !px-2 !py-0.5 !text-xs"
           >
             Replay
           </button>
@@ -362,8 +362,8 @@ export const JevStage: React.FC<{ stage?: JevStageName }> = ({ stage = "words" }
             layout
             className={`min-h-[2rem] max-w-[80%] rounded-2xl rounded-bl-sm px-3 py-1.5 font-mono text-sm transition-colors ${
               isDone
-                ? "bg-green-50 text-green-900 ring-1 ring-green-300 dark:bg-green-900/30 dark:text-green-100 dark:ring-green-700"
-                : "bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-gray-100"
+                ? "bg-green-50 text-green-900 ring-1 ring-green-300"
+                : "bg-gray-100 text-gray-900"
             }`}
           >
             {tokens.map((token, i) => (
@@ -394,7 +394,7 @@ export const JevStage: React.FC<{ stage?: JevStageName }> = ({ stage = "words" }
                 initial={{ opacity: 0, x: -6 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0 }}
-                className="text-xs font-medium text-green-700 dark:text-green-400"
+                className="text-xs font-medium text-green-700"
               >
                 sent ✓
               </motion.span>
@@ -412,7 +412,7 @@ export const JevStage: React.FC<{ stage?: JevStageName }> = ({ stage = "words" }
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="py-6 text-center text-sm text-gray-500 dark:text-gray-400"
+              className="py-6 text-center text-sm text-gray-500"
             >
               Jev picked <code className="font-mono">stop</code> after {script.steps.length} calls.
             </motion.p>
@@ -425,10 +425,10 @@ export const JevStage: React.FC<{ stage?: JevStageName }> = ({ stage = "words" }
               transition={{ duration: 0.2 }}
             >
               <div className="mb-2 flex items-baseline justify-between gap-2 text-xs">
-                <span className="font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                <span className="font-medium uppercase tracking-wide text-gray-500">
                   {step.label}
                 </span>
-                <span className="shrink-0 text-gray-400 dark:text-gray-500">probability</span>
+                <span className="shrink-0 text-gray-400">probability</span>
               </div>
               <div className="space-y-0.5">
                 {sortedOptions.map((option, i) => {
@@ -441,10 +441,10 @@ export const JevStage: React.FC<{ stage?: JevStageName }> = ({ stage = "words" }
                       onMouseLeave={() => setHovered(null)}
                       className={`flex items-center gap-2 rounded px-1.5 py-1 font-mono text-xs transition-colors ${
                         picked
-                          ? "bg-blue-50 text-blue-900 dark:bg-blue-900/40 dark:text-blue-100"
+                          ? "bg-blue-50 text-blue-900"
                           : hovered === option.key
-                          ? "bg-gray-100 dark:bg-gray-800"
-                          : "text-gray-700 dark:text-gray-300"
+                          ? "bg-gray-100"
+                          : "text-gray-700"
                       }`}
                     >
                       <span
@@ -453,17 +453,17 @@ export const JevStage: React.FC<{ stage?: JevStageName }> = ({ stage = "words" }
                       >
                         {option.key}
                       </span>
-                      <span className="relative h-2 flex-1 rounded bg-gray-100 dark:bg-gray-800">
+                      <span className="relative h-2 flex-1 rounded bg-gray-100">
                         <motion.span
                           className={`absolute inset-y-0 left-0 rounded ${
-                            picked ? "bg-blue-600 dark:bg-blue-500" : "bg-blue-300 dark:bg-blue-800"
+                            picked ? "bg-blue-600" : "bg-blue-300"
                           }`}
                           initial={reduceMotion ? false : { width: "0%" }}
                           animate={{ width: `${width}%` }}
                           transition={{ duration: 0.8, delay: reduceMotion ? 0 : 0.1 + i * 0.03, ease: "easeOut" }}
                         />
                       </span>
-                      <span className="w-9 shrink-0 text-right tabular-nums text-gray-500 dark:text-gray-400">
+                      <span className="w-9 shrink-0 text-right tabular-nums text-gray-500">
                         {formatPercent(option.probability)}
                       </span>
                     </div>
@@ -471,18 +471,18 @@ export const JevStage: React.FC<{ stage?: JevStageName }> = ({ stage = "words" }
                 })}
               </div>
               {step.hiddenCount > 0 && (
-                <div className="mt-1 px-1.5 text-xs text-gray-400 dark:text-gray-500">
+                <div className="mt-1 px-1.5 text-xs text-gray-400">
                   +{step.hiddenCount} more options sharing {formatPercent(step.hiddenProbability)}
                 </div>
               )}
-              <div className="mt-3 min-h-[2.5rem] rounded-md bg-gray-50 px-3 py-2 font-mono text-xs text-gray-600 dark:bg-gray-800/60 dark:text-gray-300">
+              <div className="mt-3 min-h-[2.5rem] rounded-md bg-gray-50 px-3 py-2 font-mono text-xs text-gray-600">
                 {focused ? (
                   <>
-                    <span className="text-gray-400 dark:text-gray-500">what Jev sees → </span>
+                    <span className="text-gray-400">what Jev sees → </span>
                     <span className="font-semibold">{focused.key}</span>: {focused.detail}
                   </>
                 ) : (
-                  <span className="text-gray-400 dark:text-gray-500">
+                  <span className="text-gray-400">
                     Jev scores every option at once, then the loop takes the highest…
                   </span>
                 )}
@@ -492,7 +492,7 @@ export const JevStage: React.FC<{ stage?: JevStageName }> = ({ stage = "words" }
         </AnimatePresence>
       </div>
 
-      <p className="border-t border-gray-200 px-4 py-3 text-sm text-gray-500 dark:border-gray-700 dark:text-gray-400">
+      <p className="border-t border-gray-200 px-4 py-3 text-sm text-gray-500">
         {script.caption}
       </p>
     </div>

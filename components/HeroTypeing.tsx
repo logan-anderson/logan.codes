@@ -1,6 +1,6 @@
 export const HeroTypingText: React.FC = () => {
   return (
-    <span className="text-blue-600">
+    <span>
       <span>Coding</span>
       <span>_</span>
     </span>

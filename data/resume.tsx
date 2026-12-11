@@ -139,14 +139,26 @@ const PROFILE: Profile = {
   ],
 };
 
+// "3 yrs 2 mos" style duration from a start month to now, counting both the
+// start and current month (so Jan 2024 -> Dec 2026 is "3 yrs").
+const durationSince = (startYear: number, startMonth: number) => {
+  const now = new Date();
+  const months =
+    (now.getFullYear() - startYear) * 12 + (now.getMonth() - startMonth) + 1;
+  const yrs = Math.floor(months / 12);
+  const mos = months % 12;
+  const parts = [];
+  if (yrs) parts.push(`${yrs} ${yrs === 1 ? "yr" : "yrs"}`);
+  if (mos) parts.push(`${mos} ${mos === 1 ? "mo" : "mos"}`);
+  return parts.join(" ");
+};
+
 const EXPERIENCE: WorkExperience[] = [
   {
     company: "Stripe",
     url: "https://stripe.com",
     title: "Software Engineer",
-    dates: `Jan 2024 - Present · ${new Date().getFullYear() - 2024} yrs ${
-      new Date().getMonth() + 1
-    } mos`,
+    dates: `Jan 2024 - Present · ${durationSince(2024, 0)}`,
     moreInfoLink: "/experience/stripe",
     img: "/img/stripe.png",
     Icon: CodeBracketIcon,
@@ -268,7 +280,7 @@ const EDUCATION: Education[] = [
     degree:
       "Bachelor of Science, Double Major, Computer Science and Mathematics (Honours)",
     url: "https://www.upei.ca",
-    dates: "2015 - 2019",
+    dates: "2017 - 2021",
     Icon: AcademicCapIcon,
     bullets: [
       {

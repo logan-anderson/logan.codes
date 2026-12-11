@@ -6,6 +6,7 @@ import { ProjectCard } from "~/components/ProjectCard";
 import Link from "next/link";
 import { NextPage } from "next";
 import { ExperienceCards } from "~/components/ui/experience-cards";
+import { SectionHeading } from "~/components/SectionHeading";
 import {
   getHomepageProject,
   resolveHomepagePosts,
@@ -22,8 +23,7 @@ interface Props {
   homeProject: Projects | null;
 }
 
-const sectionLinkClassName =
-  "inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition-colors duration-200";
+const sectionLinkClassName = "nb-btn";
 
 const IndexPage: NextPage<Props> = ({
   featuredPost,
@@ -34,11 +34,13 @@ const IndexPage: NextPage<Props> = ({
     <>
       <Layout title="Home" preview={false}>
         <Hero />
-        <div className="flex flex-col gap-16 mt-12 pb-8">
+        <div className="flex flex-col gap-24 mt-16 pb-8">
           <section id="experience">
-            <h2 className="text-center text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-4xl mb-12">
-              Where I've worked
-            </h2>
+            <div className="mb-4">
+              <SectionHeading color="var(--nb-yellow)">
+                Where I&apos;ve worked
+              </SectionHeading>
+            </div>
             <ExperienceCards />
             <div className="mt-12 text-center">
               <Link href="/experience" className={sectionLinkClassName}>
@@ -63,32 +65,35 @@ const IndexPage: NextPage<Props> = ({
 
           {featuredPost && (
             <section>
-              <div className="relative bg-gray-50 dark:bg-gray-800 pt-16 pb-20 px-4 sm:px-6 lg:pt-24 lg:pb-28 lg:px-8 rounded-3xl">
+              <div className="nb-round-block relative border-[3px] border-nb-ink bg-nb-blue text-black shadow-nb pt-14 pb-16 px-4 sm:px-6 lg:pt-20 lg:pb-24 lg:px-8">
                 <div className="relative max-w-7xl mx-auto">
-                  <div className="text-center">
-                    <h2 className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
-                      Something I've written
-                    </h2>
-                    <p className="mt-4 max-w-2xl mx-auto text-xl text-gray-500 dark:text-gray-400">
-                      From the notebook.
-                    </p>
-                  </div>
+                  <SectionHeading
+                    color="var(--nb-yellow)"
+                    note="From the notebook."
+                    tilt="rotate-1"
+                  >
+                    Something I&apos;ve written
+                  </SectionHeading>
                   <div className="mt-12 max-w-3xl mx-auto">
                     <FeaturedPost post={featuredPost} />
                   </div>
                   {recentPosts.length > 0 && (
-                    <div className="mt-10 max-w-3xl mx-auto grid gap-4 sm:grid-cols-2">
-                      {recentPosts.map((post) => (
+                    <div className="mt-10 max-w-3xl mx-auto grid gap-6 sm:grid-cols-2">
+                      {recentPosts.map((post, i) => (
                         <BlogCard
                           key={post.fileName}
                           post={post}
                           small
+                          accent={i % 2 === 0 ? "var(--nb-yellow)" : "var(--nb-red)"}
                         />
                       ))}
                     </div>
                   )}
                   <div className="mt-12 text-center">
-                    <Link href="/blog" className={sectionLinkClassName}>
+                    <Link
+                      href="/blog"
+                      className="nb-btn nb-btn-yellow !border-black"
+                    >
                       View all posts
                       <svg
                         className="ml-2 w-4 h-4"
@@ -113,24 +118,22 @@ const IndexPage: NextPage<Props> = ({
 
           {homeProject && (
             <section>
-              <div className="text-center">
-                <h2 className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
-                  What I'm building
-                </h2>
-                <p className="mt-4 max-w-2xl mx-auto text-xl text-gray-500 dark:text-gray-400">
-                  What I'm building now.
-                </p>
-              </div>
+              <SectionHeading
+                color="var(--nb-green)"
+                note="What I'm building now."
+              >
+                What I&apos;m building
+              </SectionHeading>
               <div className="mt-12 max-w-xl mx-auto">
                 <ProjectCard project={homeProject} />
               </div>
-              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-6">
                 {homeProject.website && (
                   <a
                     href={homeProject.website}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-base font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                    className="nb-link text-lg"
                   >
                     Visit live site
                   </a>

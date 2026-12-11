@@ -120,32 +120,6 @@ strong {
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
   }
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-  }
 }
 
 @layer base {
@@ -154,5 +128,349 @@ strong {
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* ---------- Neubrutalism ---------- */
+/* Black text on every fill colour (white on blue/red fails AA); white text only on black */
+:root {
+  --nb-yellow: #ffeb3b;
+  --nb-red: #ff5252;
+  --nb-blue: #2196f3;
+  --nb-black: #000000;
+  --nb-green: #4caf50;
+  --nb-orange: #ff9800;
+  --nb-paper: #fffbeb;
+  --nb-ink: #000000;
+  --nb-surface: #ffffff;
+  --nb-muted: #3f3f46;
+  --nb-dot: rgba(0, 0, 0, 0.14);
+
+  /* Hand-drawn corners: uneven elliptical radii make boxes look sketched, not machined */
+  --nb-r-sketch: 20px 12px 22px 13px / 13px 22px 12px 20px;
+  --nb-r-card: 28px 14px 34px 18px / 18px 32px 14px 26px;
+  --nb-r-card-alt: 16px 32px 18px 30px / 30px 16px 28px 14px;
+  --nb-r-block: 56px 26px 64px 30px / 30px 60px 26px 52px;
+}
+
+
+/* Everything below is scoped to .nb-site (every page except the resume, see
+   pages/_app.tsx). :where() keeps specificity at element level so Tailwind
+   utilities on individual elements still win. */
+.nb-site {
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+  color: var(--nb-ink);
+}
+:where(.nb-site) :is(h1, h2, h3) {
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+:where(.nb-site) strong {
+  color: inherit;
+}
+
+@layer components {
+  .nb-page {
+    background-color: var(--nb-paper);
+    background-image: radial-gradient(var(--nb-dot) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    color: var(--nb-ink);
+    overflow-x: clip;
+  }
+
+  .nb-sketch {
+    border-radius: var(--nb-r-sketch);
+  }
+  .nb-round {
+    border-radius: var(--nb-r-card);
+  }
+  .nb-round-alt {
+    border-radius: var(--nb-r-card-alt);
+  }
+  .nb-round-block {
+    border-radius: var(--nb-r-block);
+  }
+
+  .nb-card {
+    border: 3px solid var(--nb-ink);
+    border-radius: var(--nb-r-card);
+    background: var(--nb-surface);
+    box-shadow: 8px 8px 0 var(--nb-ink);
+  }
+
+  .nb-lift {
+    transition: transform 100ms ease, box-shadow 100ms ease;
+  }
+  .nb-lift:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 11px 11px 0 var(--nb-ink);
+  }
+  .nb-lift:active {
+    transform: translate(4px, 4px);
+    box-shadow: 4px 4px 0 var(--nb-ink);
+  }
+
+  .nb-tag {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    background: var(--nb-black);
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border-radius: var(--nb-r-sketch);
+    text-transform: uppercase;
+  }
+
+  .nb-highlight {
+    padding: 0 0.4rem;
+    background: var(--nb-yellow);
+    color: #000;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .nb-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: 3px solid var(--nb-ink);
+    border-radius: var(--nb-r-sketch);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.25;
+    background: var(--nb-black);
+    color: #ffffff;
+    box-shadow: 4px 4px 0 var(--nb-blue);
+    transition: transform 100ms ease, box-shadow 100ms ease;
+  }
+  .nb-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--nb-blue);
+  }
+  .nb-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--nb-blue);
+  }
+  .nb-btn-yellow {
+    background: var(--nb-yellow);
+    color: #000;
+    box-shadow: 4px 4px 0 var(--nb-ink);
+  }
+  .nb-btn-yellow:hover {
+    box-shadow: 6px 6px 0 var(--nb-ink);
+  }
+  .nb-btn-yellow:active {
+    box-shadow: 0 0 0 var(--nb-ink);
+  }
+
+  /* Inline text links: ink text, chunky coloured underline, yellow on hover */
+  .nb-link {
+    font-weight: 700;
+    color: var(--nb-ink);
+    text-decoration: underline wavy;
+    text-decoration-color: var(--nb-blue);
+    text-decoration-thickness: 2.5px;
+    text-underline-offset: 5px;
+    text-decoration-skip-ink: none;
+    border-radius: 0.5rem;
+    transition: background-color 100ms ease, color 100ms ease;
+  }
+  .nb-link:hover {
+    background: var(--nb-yellow);
+    color: #000;
+    text-decoration-color: #000;
+  }
+  /* inside the yellow hero the hover fill needs a different colour to show */
+  .nb-on-yellow .nb-link:hover {
+    background: #fff;
+  }
+
+  .nb-navlink {
+    padding: 0.35rem 0.75rem;
+    border: 3px solid transparent;
+    border-radius: var(--nb-r-sketch);
+    font-weight: 700;
+    color: var(--nb-ink);
+    transition: transform 100ms ease, box-shadow 100ms ease,
+      background-color 100ms ease;
+  }
+  .nb-navlink:hover,
+  .nb-navlink[aria-current="page"] {
+    background: var(--nb-yellow);
+    color: #000;
+    border-color: var(--nb-ink);
+    box-shadow: 3px 3px 0 var(--nb-ink);
+  }
+
+  .nb-btn:focus-visible,
+  .nb-link:focus-visible,
+  .nb-navlink:focus-visible,
+  .nb-focus:focus-visible {
+    outline: 4px solid var(--nb-ink);
+    outline-offset: 4px;
+  }
+
+  .nb-wiggle {
+    transition: transform 200ms ease;
+  }
+  .nb-wiggle:hover {
+    transform: rotate(-6deg) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-btn,
+  .nb-lift,
+  .nb-navlink,
+  .nb-wiggle,
+  .nb-chip,
+  .nb-input {
+    transition: none;
+  }
+}
+
+/* ---------- Neubrutalism: inputs, chips ---------- */
+@layer components {
+  .nb-input {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 3px solid var(--nb-ink);
+    border-radius: var(--nb-r-card-alt);
+    background: #fff;
+    color: #000;
+    box-shadow: 4px 4px 0 var(--nb-ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    transition: box-shadow 100ms ease, transform 100ms ease;
+  }
+  .nb-input:focus {
+    border-color: var(--nb-ink);
+    box-shadow: 4px 4px 0 var(--nb-blue);
+    --tw-ring-shadow: 0 0 #0000;
+  }
+  .nb-input:focus-visible {
+    outline: 4px solid var(--nb-ink);
+    outline-offset: 4px;
+  }
+
+  .nb-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.9rem;
+    border: 3px solid var(--nb-ink);
+    border-radius: var(--nb-r-sketch);
+    background: var(--nb-surface);
+    color: var(--nb-ink);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    box-shadow: 3px 3px 0 var(--nb-ink);
+    transition: transform 100ms ease, box-shadow 100ms ease,
+      background-color 100ms ease;
+  }
+  .nb-chip:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--nb-ink);
+  }
+  .nb-chip:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--nb-ink);
+  }
+  .nb-chip[aria-pressed="true"],
+  .nb-chip[aria-current="page"] {
+    background: var(--nb-yellow);
+    color: #000;
+  }
+  .nb-chip:focus-visible {
+    outline: 4px solid var(--nb-ink);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Neubrutalism: long-form text (blog posts, project READMEs, experience) ---------- */
+:where(.nb-site) .prose {
+  --tw-prose-body: #27272a;
+  --tw-prose-headings: #000;
+  --tw-prose-lead: #3f3f46;
+  --tw-prose-links: #000;
+  --tw-prose-bold: #000;
+  --tw-prose-counters: #000;
+  --tw-prose-bullets: #000;
+  --tw-prose-hr: #000;
+  --tw-prose-quotes: #000;
+  --tw-prose-quote-borders: #000;
+  --tw-prose-captions: #3f3f46;
+  --tw-prose-code: #000;
+  --tw-prose-th-borders: #000;
+  --tw-prose-td-borders: #d4d4d8;
+}
+:where(.nb-site) .prose a:not(.not-prose a) {
+  color: #000;
+  font-weight: 700;
+  text-decoration: underline wavy;
+  text-decoration-color: var(--nb-blue);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  text-decoration-skip-ink: none;
+  border-radius: 0.4rem;
+  transition: background-color 100ms ease;
+}
+:where(.nb-site) .prose a:not(.not-prose a):hover {
+  background: var(--nb-yellow);
+  text-decoration-color: #000;
+}
+:where(.nb-site) .prose :not(pre) > code {
+  padding: 0.1em 0.4em;
+  border: 2px solid #000;
+  border-radius: 8px 5px 9px 6px;
+  background: var(--nb-yellow);
+  font-weight: 600;
+}
+:where(.nb-site) .prose :not(pre) > code::before,
+:where(.nb-site) .prose :not(pre) > code::after {
+  content: none;
+}
+:where(.nb-site) .prose pre {
+  border: 3px solid #000 !important;
+  border-radius: var(--nb-r-card) !important;
+  box-shadow: 6px 6px 0 #000;
+}
+:where(.nb-site) .prose blockquote {
+  padding: 0.75rem 1.25rem;
+  border: 3px solid #000;
+  border-radius: var(--nb-r-card-alt);
+  background: #fff;
+  box-shadow: 4px 4px 0 #000;
+  font-style: normal;
+}
+:where(.nb-site) .prose blockquote p:first-of-type::before,
+:where(.nb-site) .prose blockquote p:last-of-type::after {
+  content: none;
+}
+:where(.nb-site) .prose img {
+  border: 3px solid #000;
+  border-radius: var(--nb-r-card);
+  box-shadow: 6px 6px 0 #000;
+}
+:where(.nb-site) .prose hr {
+  border-top: 3px dashed #000;
+}
+:where(.nb-site) .prose ul > li::marker {
+  color: #000;
+}
+
+/* resources accordion: "+" turns into "×" when a section is open */
+.nb-chevron {
+  display: inline-block;
+  transition: transform 150ms ease;
+}
+.nb-open .nb-chevron {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nb-chevron {
+    transition: none;
   }
 }

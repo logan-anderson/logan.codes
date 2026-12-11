@@ -2,7 +2,7 @@ import { createRef, useEffect } from "react";
 import { gsap } from "gsap";
 import { TextPlugin } from "gsap/dist/TextPlugin";
 
-const words = ["Coding", "Coffee", "Math", "Frontend dev", "Backend dev"];
+const words = ["Coding", "Coffee", "Math", "AI", "UX"];
 
 export default () => {
   let container = createRef<HTMLSpanElement>();
@@ -42,7 +42,7 @@ export default () => {
   }, []);
 
   return (
-    <span className="text-blue-600">
+    <span>
       <span
         ref={(div) => {
           // @ts-ignore

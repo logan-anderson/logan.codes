@@ -21,10 +21,12 @@ export default class MyForm extends React.Component {
       <>
         {status === "NORMAL" && <FormComponent submitForm={this.submitForm} />}
         {status === "SUCCESS" && (
-          <div>Thank you! your message has been sent</div>
+          <div className="nb-card mx-auto my-16 max-w-xl !bg-nb-green p-8 text-center text-xl font-bold !text-black">
+            Thank you! your message has been sent
+          </div>
         )}
         {status === "ERROR" && (
-          <div>
+          <div className="nb-card mx-auto my-16 max-w-xl !bg-nb-red p-8 text-center text-xl font-bold !text-black">
             Sorry, there was an error in sending the message, please refresh the
             page and try again
           </div>

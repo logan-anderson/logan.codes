@@ -3,6 +3,7 @@ import React from "react";
 import { BreadCrumb } from "~/components/BreadCrumb";
 import Layout from "~/components/layout/Layout";
 import { ProjectCard } from "~/components/ProjectCard";
+import { SectionHeading } from "~/components/SectionHeading";
 
 export interface Projects {
   url?: string;
@@ -21,21 +22,21 @@ const ProjectPage: React.FC<{ projects: Projects[]; preview: boolean }> = (
   return (
     <Layout preview={props.preview} title="Projects">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h1 className="text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-6xl">
+        <div className="mx-auto max-w-2xl pt-8 text-center">
+          <SectionHeading as="h1" color="var(--nb-green)">
             Projects
-          </h1>
+          </SectionHeading>
           <BreadCrumb links={[{ label: "Projects", href: "/projects" }]} />
-          <p className="mt-6 text-lg leading-8 text-gray-600 dark:text-gray-300">
+          <p className="mt-2 text-xl leading-8">
             A collection of my work and experiments in web development, machine
             learning, and more.
           </p>
         </div>
 
         <div className="mt-16">
-          <div className="columns-1 gap-4 md:columns-2 lg:columns-3">
+          <div className="columns-1 gap-6 md:columns-2 lg:columns-3">
             {props.projects?.map((item) => (
-              <div key={item.slug} className="break-inside-avoid mb-4">
+              <div key={item.slug} className="break-inside-avoid mb-6">
                 <ProjectCard project={item} />
               </div>
             ))}

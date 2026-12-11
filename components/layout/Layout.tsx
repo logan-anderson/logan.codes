@@ -3,8 +3,6 @@ import { DefaultSeo } from "next-seo";
 
 import Navbar from "./Navbar";
 import AppFooter from "./Footer";
-import { DarkModeToggleButton } from "~/components/Buttons/DarkModeToggle";
-import { useTheme } from "next-themes";
 
 type Props = {
   preview: boolean;
@@ -48,15 +46,6 @@ const Layout: React.FunctionComponent<Props> = ({
   description,
   navDisable,
 }) => {
-  const { setTheme, resolvedTheme } = useTheme();
-
-  const onClick = () => {
-    if (resolvedTheme === "dark") {
-      setTheme("light");
-    } else {
-      setTheme("dark");
-    }
-  };
   return (
     <>
       <SEO title={title || "Logan Anderson"} description={description || ""} />
@@ -66,9 +55,9 @@ const Layout: React.FunctionComponent<Props> = ({
           minHeight: "100vh",
           flexDirection: "column",
         }}
-        className="bg-white dark:bg-gray-900 "
+        className="nb-page"
       >
-        <div className="bg-body text-body font-body container mx-auto px-3 sm:px-4">
+        <div className="container mx-auto px-3 sm:px-4 flex flex-col flex-1 w-full">
           {!navDisable && (
             <header>
               <Navbar />
@@ -85,10 +74,6 @@ const Layout: React.FunctionComponent<Props> = ({
           <AppFooter />
         </div>
       </div>
-      <DarkModeToggleButton
-        onClick={onClick}
-        checked={resolvedTheme === "dark"}
-      />
     </>
   );
 };

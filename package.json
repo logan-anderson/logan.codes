@@ -32,7 +32,6 @@
     "motion": "^13.4.0",
     "next": "16.5.1",
     "next-seo": "4.5.0",
-    "next-themes": "^0.3.0",
     "posthog-js": "^1.141.3",
     "react": "^19.0.0",
     "react-awesome-reveal": "3.8.1",

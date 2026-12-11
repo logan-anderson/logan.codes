@@ -14,12 +14,12 @@ import {
 
 const components = {
   h1: ({ children }) => (
-    <h1 className="mt-2 mb-8 text-3xl text-center leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 dark:text-gray-50">
+    <h1 className="mt-2 mb-10 text-4xl text-center leading-tight font-bold tracking-tight text-black sm:text-5xl">
       {children}
     </h1>
   ),
   p: ({ children }) => (
-    <p className="text-gray-500  dark:text-gray-300 mx-auto">{children}</p>
+    <p className="text-zinc-800 mx-auto">{children}</p>
   ),
   a: ({ href, children }) => <a href={href}>{children}</a>,
   img: ({ src, alt }) => <img src={src as string} alt={alt || undefined} />,

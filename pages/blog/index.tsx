@@ -10,6 +10,7 @@ import { getVisiblePosts, sortByDateDesc } from "~/utils/posts";
 import type { BlogPost } from "~/utils/posts";
 import { toCardPost } from "~/utils/cardPost";
 import { useRouter } from "next/router";
+import { SectionHeading } from "~/components/SectionHeading";
 
 const Tags = ({
   tags,
@@ -28,8 +29,8 @@ const Tags = ({
   }
   return (
     <>
-      <h4 className="dark:text-gray-50">Filter by tags:</h4>
-      <div className="tags">
+      <h2 className="mt-2 text-center font-hand text-2xl">Filter by tags:</h2>
+      <div className="tags mt-2 mb-10 flex flex-wrap justify-center">
         {result?.map((tag: Tag) => {
           return (
             <span key={tag.name}>
@@ -103,7 +104,10 @@ const BlogList = ({ posts }: { posts: BlogPost[] }) => {
 
   return (
     <Layout title="Blog" preview={false}>
-      <div className="max-w-prose mx-auto">
+      <div className="max-w-prose mx-auto pt-8">
+        <SectionHeading as="h1" color="var(--nb-blue)" tilt="rotate-1">
+          Blog
+        </SectionHeading>
         <BreadCrumb links={[{ label: "Blog", href: "/blog" }]} />
         <Tags tags={stateTags} setTags={setStateTags} />
         {/* @ts-ignore */}
@@ -122,7 +126,9 @@ const BlogList = ({ posts }: { posts: BlogPost[] }) => {
               });
             })
             .map((post) => (
-              <BlogCard key={post.slug} post={toCardPost(post, 3)} />
+              <div key={post.slug} className="mb-8">
+                <BlogCard post={toCardPost(post, 3)} />
+              </div>
             ))}
         </Slide>
       </div>

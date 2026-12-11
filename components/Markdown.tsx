@@ -14,10 +14,10 @@ import {
 } from "./markdownPlugins";
 
 export const STYLES =
-  "prose prose-blue prose-lg text-lg max-w-prose mx-auto mb-6 dark:prose-dark";
+  "prose prose-blue prose-lg text-lg max-w-prose mx-auto mb-6";
 
 const H1_CLASS =
-  "mt-2 mb-8 text-3xl text-center leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 dark:text-gray-50";
+  "mt-2 mb-8 text-3xl text-center leading-tight font-bold tracking-tight text-black sm:text-4xl";
 
 const SubHeading: Components["h2"] = ({ children }) => (
   <h2 className={H1_CLASS}>{children}</h2>
@@ -30,7 +30,7 @@ const components: Components = {
   h4: SubHeading,
   h5: SubHeading,
   h6: SubHeading,
-  p: ({ children }) => <p className="text-gray-500 dark:text-gray-300 mx-auto">{children}</p>,
+  p: ({ children }) => <p className="text-zinc-800 mx-auto">{children}</p>,
   pre: ({ node }) => {
     const code = node?.children[0] as Parameters<typeof textContent>[0];
     return (

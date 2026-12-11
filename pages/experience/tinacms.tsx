@@ -12,7 +12,7 @@ const TinaCMSExperience = () => {
           ]}
         />
 
-        <main className="prose prose-blue prose-lg text-lg max-w-prose mx-auto mb-6 dark:prose-dark">
+        <main className="prose prose-blue prose-lg text-lg max-w-prose mx-auto mb-6">
           <h1>My Contributions to TinaCMS</h1>
           <p>
             I have been working full-time at TinaCMS since May 2020. The
