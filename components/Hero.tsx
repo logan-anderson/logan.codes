@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import dynamic from "next/dynamic";
-import { HeroTypingText } from "~/components/HeroTypeing";
+import { HeroTyping } from "~/components/HeroTypeing";
 import {
   CurlyArrow,
   Rays,
@@ -9,13 +8,9 @@ import {
   Squiggle,
   WaveEdge,
 } from "~/components/Doodles";
+import { HERO_WORDS } from "~/utils/heroTyping";
 
 import profilePic from "~/public/img/Friendly Freckled Mustached Man.png";
-
-const HeroTyping = dynamic(() => import("./HeroTypingLazy"), {
-  ssr: false,
-  loading: () => <HeroTypingText />,
-});
 
 const Portrait: React.FC = () => (
   <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[440px] lg:max-w-[500px] pt-16 sm:pt-20 pb-6">
@@ -83,8 +78,23 @@ export const Hero: React.FC = () => {
             </span>
             <span className="mt-6 sm:mt-8 block text-3xl sm:text-4xl lg:text-5xl xl:text-6xl">
               I enjoy{" "}
-              <span className="inline-block min-w-[4ch] -rotate-1 nb-sketch border-[3px] border-nb-ink bg-nb-blue px-3 py-1 text-black shadow-nb-sm">
-                <HeroTyping />
+              <span className="inline-block -rotate-1 nb-sketch border-[3px] border-nb-ink bg-nb-blue px-3 py-1 text-black shadow-nb-sm">
+                {/* Invisible copies reserve the widest word so the pill does not
+                    collapse while the typewriter deletes. */}
+                <span className="inline-grid">
+                  {HERO_WORDS.map((word) => (
+                    <span
+                      key={word}
+                      aria-hidden="true"
+                      className="pointer-events-none invisible col-start-1 row-start-1 select-none whitespace-pre"
+                    >
+                      {word}_
+                    </span>
+                  ))}
+                  <span className="col-start-1 row-start-1 whitespace-pre text-left">
+                    <HeroTyping />
+                  </span>
+                </span>
               </span>
             </span>
           </h1>
