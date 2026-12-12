@@ -10,6 +10,9 @@ const AppFooter = () => {
             Resume
           </Link>
         </p>
+        <p className="!my-0 !text-sm font-medium text-nb-muted">
+          Built with help from a cloud coding agent.
+        </p>
       </div>
     </footer>
   );
