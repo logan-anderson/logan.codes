@@ -45,8 +45,8 @@ const socialLinks: SocialLink[] = [
 
 const AppFooter = () => {
   return (
-    <footer className="nb-round mt-16 mb-8 border-[3px] border-nb-ink bg-nb-surface px-4 py-3 shadow-nb-sm sm:px-5 sm:py-3.5">
-      <div className="flex flex-col items-center gap-2.5 text-center sm:flex-row sm:justify-center sm:gap-6">
+    <footer className="nb-round mt-16 mb-8 border-[3px] border-nb-ink bg-nb-surface px-4 py-10 shadow-nb-sm sm:px-5">
+      <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:justify-between sm:text-left">
         <p className="!my-0 font-bold">
           &copy; Logan |{" "}
           <Link href={"/resume"} className="nb-link">
@@ -54,7 +54,7 @@ const AppFooter = () => {
           </Link>
         </p>
         <nav aria-label="Social profiles">
-          <ul className="flex flex-nowrap items-center justify-center gap-1 sm:gap-1.5">
+          <ul className="flex flex-nowrap items-center justify-center gap-2">
             {socialLinks.map((item) => (
               <li key={item.href} className="shrink-0">
                 <a
