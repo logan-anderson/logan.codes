@@ -1,11 +1,5 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faGithub,
-  faLinkedin,
-  faTwitter,
-} from "@fortawesome/free-brands-svg-icons";
 import { Transition } from "@headlessui/react";
 import { useState } from "react";
 import { AboutFlyout } from "~/components/FlyoutMenu";
@@ -15,27 +9,6 @@ export interface NavProps {
   showMobile: boolean;
   setShowMobile: (state: boolean) => void;
 }
-
-const AppIcon: React.FC<{
-  icon: any;
-  link: string;
-  label: string;
-  disableMargin?: boolean;
-}> = (props) => {
-  return (
-    <a
-      href={props.link}
-      aria-label={props.label}
-      className={`nb-navlink nb-focus inline-flex items-center justify-center !p-1.5 ${
-        props.disableMargin ? "" : "ml-1"
-      }`}
-      target="_blank"
-      rel="noreferrer"
-    >
-      <FontAwesomeIcon icon={props.icon} className="inline-block h-5 w-5" />
-    </a>
-  );
-};
 
 const NavBar = () => {
   const router = useRouter();
@@ -81,24 +54,6 @@ const NavBar = () => {
                 >
                   Experience
                 </Link>
-              </div>
-
-              <div className="flex items-center gap-1 ml-4 pl-4 border-l-[3px] border-nb-ink">
-                <AppIcon
-                  icon={faGithub}
-                  link="https://github.com/logan-anderson"
-                  label="GitHub"
-                />
-                <AppIcon
-                  icon={faTwitter}
-                  link="https://twitter.com/logan_codes"
-                  label="Twitter"
-                />
-                <AppIcon
-                  icon={faLinkedin}
-                  link="https://www.linkedin.com/in/logan-anderson-tech/"
-                  label="LinkedIn"
-                />
               </div>
             </div>
 
@@ -217,23 +172,6 @@ export const MobileNav: React.FC<NavProps> = ({
                 href="/experience"
                 active={experienceActive}
               />
-              <div className="flex gap-2 px-1 pt-3 mt-2">
-                <AppIcon
-                  icon={faGithub}
-                  link="https://github.com/logan-anderson"
-                  label="GitHub"
-                />
-                <AppIcon
-                  icon={faTwitter}
-                  link="https://twitter.com/logan_codes"
-                  label="Twitter"
-                />
-                <AppIcon
-                  icon={faLinkedin}
-                  link="https://www.linkedin.com/in/logan-anderson-tech/"
-                  label="LinkedIn"
-                />
-              </div>
             </div>
           </div>
         </div>
