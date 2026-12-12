@@ -8,6 +8,7 @@
     "build:rss": "tsc --project tsconfig.rss.json && node scripts/generate-rss.js",
     "start": "next start",
     "type-check": "tsc",
+    "test": "node --experimental-strip-types --experimental-detect-module --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test utils/heroTyping.test.ts",
     "lighthouse": "docker run --rm -v $PWD/test_results:/home/chrome/reports emazzotta/lighthouse-badges /bin/sh -c \"lighthouse-badges --urls https:logan.codes\""
   },
   "dependencies": {
