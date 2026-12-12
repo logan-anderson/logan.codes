@@ -45,8 +45,8 @@ const socialLinks: SocialLink[] = [
 
 const AppFooter = () => {
   return (
-    <footer className="nb-round mt-16 mb-8 border-[3px] border-nb-ink bg-nb-surface px-5 py-4 shadow-nb-sm">
-      <div className="flex flex-col items-center justify-center gap-3 text-center sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-4 sm:gap-y-3 sm:text-left">
+    <footer className="nb-round mt-16 mb-8 border-[3px] border-nb-ink bg-nb-surface px-4 py-3 shadow-nb-sm sm:px-5 sm:py-3.5">
+      <div className="flex flex-col items-center gap-2.5 text-center sm:flex-row sm:justify-center sm:gap-6">
         <p className="!my-0 font-bold">
           &copy; Logan |{" "}
           <Link href={"/resume"} className="nb-link">
@@ -54,23 +54,22 @@ const AppFooter = () => {
           </Link>
         </p>
         <nav aria-label="Social profiles">
-          <ul className="flex flex-wrap items-center justify-center gap-1.5 sm:justify-end">
+          <ul className="flex flex-nowrap items-center justify-center gap-1 sm:gap-1.5">
             {socialLinks.map((item) => (
-              <li key={item.href}>
+              <li key={item.href} className="shrink-0">
                 <a
                   href={item.href}
+                  aria-label={`${item.label} (opens in a new tab)`}
                   title={item.label}
-                  className="nb-navlink nb-focus inline-flex items-center gap-1.5 text-sm"
+                  className="nb-navlink nb-focus inline-flex h-10 w-10 items-center justify-center !p-0"
                   target="_blank"
                   rel="noreferrer"
                 >
                   <FontAwesomeIcon
                     icon={item.icon}
-                    className="h-4 w-4 shrink-0"
+                    className="h-5 w-5"
                     aria-hidden="true"
                   />
-                  <span>{item.label}</span>
-                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
             ))}
